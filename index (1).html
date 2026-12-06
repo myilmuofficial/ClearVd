@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f9d58">
+<meta name="description" content="ClearVd: video status WhatsApp yang jelas. Tukar ke 9:16, potong sendiri, tambah kesan HDR. Diproses dalam peranti anda.">
+<title>ClearVd – Video Status Jelas & Tajam</title>
+<style>
+:root{--bg:#f4f8f6;--card:#fff;--tx:#0e1c16;--mut:#5a6b63;--ac:#12a150;--ac2:#fff;--bd:#dbe5e0;--bad:#e5484d;--mid:#f0a020;--g1:#d9f7e6;--g2:#eef6ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1310;--card:#141e19;--tx:#e9f2ed;--mut:#9bb1a5;--ac:#2fd075;--ac2:#04130a;--bd:#24342b;--g1:#10261a;--g2:#0e1a26}}
+:root[data-theme="dark"]{--bg:#0b1310;--card:#141e19;--tx:#e9f2ed;--mut:#9bb1a5;--ac:#2fd075;--ac2:#04130a;--bd:#24342b;--g1:#10261a;--g2:#0e1a26}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);scroll-behavior:smooth}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+.wrap{max-width:520px;margin:0 auto;padding:0 16px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:21;background:var(--bg);border-bottom:1px solid var(--bd)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand b{font-size:21px;letter-spacing:-.4px}.brand b span{color:var(--ac)}
+.pillbtn{width:auto;display:inline-block;margin:0;padding:9px 16px;font-size:14px;border-radius:99px}
+.hero{padding:34px 0 10px;text-align:center}
+.badge{display:inline-block;font-size:12px;font-weight:700;color:var(--ac);background:var(--g1);padding:5px 12px;border-radius:99px;letter-spacing:.2px}
+.hero h1{font-size:34px;line-height:1.1;margin:14px 0 10px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero p{color:var(--mut);margin:0 auto 18px;max-width:420px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 8px}
+.ba div{aspect-ratio:9/13;border-radius:16px;position:relative;overflow:hidden;border:1px solid var(--bd)}
+.ba .b{background:linear-gradient(160deg,#6b7a85,#a9b4bc 40%,#7d8a93);filter:blur(5px) saturate(.7)}
+.ba .a{background:linear-gradient(160deg,#0b6e4f,#2fd075 45%,#f6c445)}
+.ba .a::after,.ba .b::after{content:"";position:absolute;left:18%;right:18%;top:32%;height:36%;border-radius:12px;background:rgba(255,255,255,.28)}
+.ba span{position:absolute;left:10px;bottom:10px;z-index:2;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:99px}
+.ba .bw{position:relative}
+sec,.sec{display:block;padding:26px 0}
+.sec h2{font-size:22px;margin:0 0 6px;letter-spacing:-.4px}
+.sec .sub{color:var(--mut);margin:0 0 14px;font-size:15px}
+.grid{display:grid;gap:10px}.grid.g2{grid-template-columns:1fr 1fr}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;font-size:14px}
+.tile i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--g1);color:var(--ac);font-style:normal;font-weight:800;margin-bottom:8px}
+.tile b{display:block;margin-bottom:2px;font-size:15px}.tile span{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 24px rgba(0,0,0,.05)}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+select,input[type=text]{width:100%;padding:11px;border-radius:11px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px}
+input[type=range]{width:100%;accent-color:var(--ac);margin:4px 0}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.row.w{flex-wrap:wrap}.row.w>*{flex:1 1 44%}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px}
+button{display:block;width:100%;padding:14px;border:0;border-radius:13px;background:var(--ac);color:var(--ac2);font-size:16px;font-weight:700;margin-top:10px;cursor:pointer}
+button.alt{background:transparent;color:var(--tx);border:1px solid var(--bd);font-size:14px;padding:10px;margin-top:0}
+button:disabled{opacity:.5}
+video,canvas.live{width:100%;max-height:56vh;border-radius:13px;background:#000;display:block;object-fit:contain}
+.bar{height:8px;border-radius:6px;background:var(--bd);overflow:hidden;margin-top:10px}.bar>i{display:block;height:100%;width:0;background:var(--ac);transition:width .2s}
+.meter{height:12px;border-radius:8px;background:var(--bd);overflow:hidden;margin:6px 0}.meter>i{display:block;height:100%;width:0;transition:width .6s,background .6s}
+.s{font-size:13px;color:var(--mut);margin:6px 0 0}
+ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.hide{display:none!important}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+.note{background:var(--card);border:1px solid var(--mid);border-radius:12px;padding:10px;font-size:13px;margin-bottom:12px}
+.tv{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.tv b{color:var(--tx)}
+h3{margin:0 0 4px;font-size:16px}
+#pct{font-size:40px;font-weight:800;letter-spacing:-1px;color:var(--ac);line-height:1}
+.chips{display:flex;gap:6px;margin:8px 0 10px;flex-wrap:wrap}
+.chips span{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--bd);color:var(--mut)}
+.chips span.on{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:700}
+details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px;font-size:14px}
+summary{font-weight:700;cursor:pointer}details p{margin:8px 0 0;color:var(--mut)}
+footer{border-top:1px solid var(--bd);margin-top:20px;padding:22px 0 30px;text-align:center;color:var(--mut);font-size:13px}
+.cf{position:fixed;top:-10px;width:9px;height:14px;z-index:40;pointer-events:none;animation:fall 2.2s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.ov{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.62);display:grid;place-items:center;padding:16px;backdrop-filter:blur(4px)}
+.sheet{background:var(--card);border:1px solid var(--bd);border-radius:24px;padding:22px 18px;width:100%;max-width:380px;text-align:center;animation:pop .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.ringw{position:relative;width:132px;height:132px;margin:0 auto 6px}
+.ringw svg{width:100%;height:100%}
+.rb{fill:none;stroke:var(--bd);stroke-width:9}
+.rf{fill:none;stroke:var(--ac);stroke-width:9;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+#rn{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:800;letter-spacing:-1px}
+.sheet h2{margin:6px 0 4px;font-size:22px}.sheet p{margin:0 0 6px;color:var(--mut);font-size:14px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/mp4-muxer@5.1.3/build/mp4-muxer.js"></script>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+<div class="brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--ac)"/><path d="M15 11l15 9-15 9z" fill="var(--ac2)"/></svg><b>Clear<span>Vd</span></b></div>
+<button class="pillbtn" data-go="alat">Guna sekarang</button>
+</div></header>
+
+<div class="wrap">
+<section class="hero">
+<span class="badge">PERCUMA · DIPROSES DALAM PERANTI</span>
+<h1>Status WhatsApp anda, <em>tajam</em> seperti asal.</h1>
+<p>Tukar ke 9:16, potong sendiri, tambah kesan HDR dan hasilkan video yang tidak mudah kabur bila dipost.</p>
+<button class="pillbtn" data-go="alat" style="padding:13px 26px;font-size:16px">Mula sekarang</button>
+<div class="ba"><div class="bw"><div class="b" style="position:absolute;inset:0"></div><span>Sebelum</span></div><div class="bw"><div class="a" style="position:absolute;inset:0"></div><span>Selepas</span></div></div>
+</section>
+
+<section class="sec" id="cara">
+<h2>Tiga langkah mudah</h2><p class="sub">Dari video biasa ke status yang jelas.</p>
+<div class="grid">
+<div class="tile"><i>1</i><b>Pilih video</b><span>Terus dari galeri. Tiada muat naik ke pelayan.</span></div>
+<div class="tile"><i>2</i><b>Potong &amp; laras</b><span>Pilih bahagian, tambah HDR, ketajaman dan kapsyen.</span></div>
+<div class="tile"><i>3</i><b>Muat turun HD</b><span>Fail MP4 sedia untuk dipost sebagai status.</span></div>
+</div>
+</section>
+
+<section class="sec" id="alat" style="padding-top:8px">
+<h2>Studio ClearVd</h2><p class="sub">Pilih video untuk bermula.</p>
+<div id="wvnote" class="note hide">Anda membuka dalam pelayar dalam app. Untuk hasil terbaik, buka halaman ini dalam Chrome (Android) atau Safari (iPhone).</div>
+
+<div class="card">
+<input id="f" type="file" accept="video/*" class="hide">
+<button id="pick" style="margin-top:0">Pilih video</button>
+<div id="pv" class="hide" style="margin-top:12px"><video id="v" playsinline controls></video><div id="info" class="s"></div></div>
+</div>
+
+<div class="card hide" id="chk">
+<h3>Semakan Kabur <span class="pill" id="lvl"></span></h3>
+<div class="meter"><i id="mt"></i></div>
+<ul id="tips"></ul>
+</div>
+
+<div class="card hide" id="opt">
+<h3>Potong video</h3>
+<div class="tv"><span>Mula <b id="tS">0:00.0</b></span><span><b id="tL">0</b> saat</span><span>Tamat <b id="tE">0:30.0</b></span></div>
+<input id="rs" type="range" min="0" max="1" step="0.1" value="0" aria-label="Mula">
+<input id="re" type="range" min="0" max="1" step="0.1" value="1" aria-label="Tamat">
+<div class="row"><button class="alt" id="setS">Mula di sini</button><button class="alt" id="setE">Tamat di sini</button></div>
+<div class="row" style="margin-top:8px"><button class="alt" id="prev">Pratonton klip</button><select id="seg" aria-label="Bahagian pantas"></select></div>
+<div class="s">Maksimum 30 saat setiap status. Gerakkan penggelongsor, video akan lompat ke kedudukan itu.</div>
+
+<h3 style="margin-top:16px">Pratetap pantas</h3>
+<div class="row w"><button class="alt" data-p="hd">Status HD</button><button class="alt" data-p="max">Maks Jelas</button><button class="alt" data-p="cine">Sinematik HDR</button><button class="alt" data-p="fast">Pantas</button></div>
+
+<div class="row">
+<div><label>Susun atur</label>
+<select id="mode"><option value="blur">Latar kabur</option><option value="fill">Penuh skrin</option><option value="bars">Bar hitam</option></select></div>
+<div><label>Kualiti</label>
+<select id="q"><option value="10000000">Tinggi 1080p</option><option value="6000000" selected>Seimbang 1080p</option><option value="3500000">Ringan 720p</option></select></div>
+</div>
+<div class="row">
+<div><label>Mod HDR</label>
+<select id="hdr"><option value="0">Mati</option><option value="1">HDR Lembut</option><option value="2">HDR Kuat</option></select></div>
+<div><label>Ketajaman</label>
+<select id="sh"><option value="0">Mati</option><option value="1" selected>Sederhana</option><option value="2">Kuat</option></select></div>
+</div>
+<div class="s">HDR di sini ialah kesan tona dinamik (bayang lebih terang, kilat lebih terkawal, warna lebih hidup), bukan format HDR10 sebenar.</div>
+<div class="row">
+<div><label>Penapis</label>
+<select id="flt"><option value="none" selected>Asal</option><option value="contrast(1.08) saturate(1.12) brightness(1.02)">Jelas</option><option value="contrast(1.12) saturate(1.4)">Hidup</option><option value="contrast(1.15) saturate(.9) sepia(.12)">Sinematik</option></select></div>
+<div><label>Kelajuan proses</label>
+<select id="spd"><option value="0.25">Sangat lancar (0.25x)</option><option value="0.5" selected>Lancar (0.5x)</option><option value="1">Normal</option><option value="2">Laju 2x</option></select></div>
+</div>
+<div class="row">
+<div style="flex:2"><label>Kapsyen (pilihan)</label><input id="cap" type="text" maxlength="80" placeholder="Tulis teks"></div>
+<div><label>Kedudukan</label><select id="cpos"><option value="b">Bawah</option><option value="m">Tengah</option><option value="t">Atas</option></select></div>
+</div>
+<label class="chk"><input id="wm" type="checkbox" checked> Watermark ClearVd (versi percuma)</label>
+<button id="go">Hasilkan video HD</button>
+<div class="s" id="msg">Biarkan skrin terbuka dan jangan scroll semasa proses.</div>
+</div>
+
+<div class="card hide" id="liveCard">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>Sedang diproses</h3><div id="pct">0%</div></div>
+<div class="chips"><span id="c1" class="on">Analisis</span><span id="c2">Memproses</span><span id="c3">Menggabung</span><span id="c4">Siap</span></div>
+<div id="live"></div>
+<div class="bar"><i id="pb"></i></div>
+</div>
+<div id="outs"></div>
+</section>
+
+<section class="sec">
+<h2>Kenapa ClearVd</h2><p class="sub">Dibina khas untuk status WhatsApp.</p>
+<div class="grid g2">
+<div class="tile"><i>◐</i><b>HDR tona</b><span>Bayang dan kilat lebih seimbang.</span></div>
+<div class="tile"><i>✂</i><b>Potong sendiri</b><span>Pilih mula dan tamat dengan tepat.</span></div>
+<div class="tile"><i>◇</i><b>Tajam</b><span>Penajam piksel mengurangkan rupa kabur.</span></div>
+<div class="tile"><i>🔒</i><b>Peribadi</b><span>Video tidak meninggalkan peranti anda.</span></div>
+<div class="tile"><i>9:16</i><b>Automatik</b><span>Latar kabur untuk video landscape.</span></div>
+<div class="tile"><i>✓</i><b>Semakan</b><span>Skor kesediaan sebelum dan selepas.</span></div>
+</div>
+</section>
+
+<section class="sec">
+<h2>Soalan lazim</h2>
+<details><summary>Adakah video saya dimuat naik?</summary><p>Tidak. Semua pemprosesan berlaku dalam pelayar pada peranti anda.</p></details>
+<details><summary>Kenapa status saya masih nampak kabur di telefon sendiri?</summary><p>WhatsApp boleh menunjukkan salinan sementara pada telefon yang memost. Semak dari nombor atau telefon lain, dan pilih Kualiti HD dalam tetapan muat naik media WhatsApp.</p></details>
+<details><summary>Adakah ini HDR sebenar?</summary><p>Mod HDR ialah kesan tona dinamik pada video biasa. Ia menjadikan imej lebih hidup, tetapi bukan format HDR10.</p></details>
+<details><summary>Pelayar apa yang disokong?</summary><p>Chrome terkini pada Android 12 ke atas dan Safari pada iPhone. Pelayar dalam app mungkin tidak berfungsi dengan baik.</p></details>
+</section>
+</div>
+
+<footer><div class="wrap">© 2026 ClearVd. Semua hak terpelihara.</div></footer>
+
+<div id="done" class="ov hide"><div class="sheet">
+<div class="ringw"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle id="rf" class="rf" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"/></svg><div id="rn">0</div></div>
+<h2>Video anda sedia!</h2>
+<p id="rsub">Skor kesediaan status</p>
+<button id="dDl">Muat turun HD</button>
+<button id="dSh" class="alt hide" style="margin-top:8px">Kongsi ke WhatsApp</button>
+<button id="dX" class="alt" style="margin-top:8px">Lihat hasil</button>
+<div id="dMsg" class="s"></div>
+</div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var v=$('v'),file=null,url=null,busy=false,count=0,dl=null,prevOn=false,dur0=0;
+try{if(/; wv\)|FBAN|FBAV|Instagram|Line\//.test(navigator.userAgent))$('wvnote').classList.remove('hide')}catch(e){}
+try{if(window.claude&&claude.use){claude.use('downloads').then(function(d){dl=d}).catch(function(){})}}catch(e){}
+
+Array.prototype.forEach.call(document.querySelectorAll('[data-go]'),function(b){b.onclick=function(){var t=$(b.getAttribute('data-go'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+$('pick').onclick=function(){$('f').click()};
+$('f').onchange=function(e){
+  file=e.target.files[0];if(!file)return;
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(file);v.muted=false;v.src=url;
+  $('pv').classList.remove('hide');
+};
+var PRE={hd:{q:'6000000',sh:'1',spd:'0.5',hdr:'0'},max:{q:'10000000',sh:'2',spd:'0.5',hdr:'0'},cine:{q:'10000000',sh:'1',spd:'0.5',hdr:'2'},fast:{q:'3500000',sh:'0',spd:'1',hdr:'0'}};
+Array.prototype.forEach.call(document.querySelectorAll('[data-p]'),function(b){
+  b.onclick=function(){var p=PRE[b.getAttribute('data-p')];$('q').value=p.q;$('sh').value=p.sh;$('spd').value=p.spd;$('hdr').value=p.hdr;$('mode').value='blur';$('flt').selectedIndex=0;$('msg').textContent='Pratetap dipilih.'};
+});
+function fmt(t){var m=Math.floor(t/60),s=(t%60).toFixed(1);return m+':'+(s<10?'0':'')+s}
+function fmtS(t){var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s}
+
+/* ---- Trim ---- */
+var rs=$('rs'),re=$('re');
+function showTrim(){$('tS').textContent=fmt(+rs.value);$('tE').textContent=fmt(+re.value);$('tL').textContent=(re.value-rs.value).toFixed(1)}
+function clampTrim(src){
+  var d=dur0,a=+rs.value,b=+re.value;
+  if(src==='s'){if(b-a>30)b=Math.min(d,a+30);if(b-a<1){b=Math.min(d,a+1);a=Math.max(0,b-1)}}
+  else{if(b-a>30)a=Math.max(0,b-30);if(b-a<1){a=Math.max(0,b-1);b=Math.min(d,a+1)}}
+  rs.value=a;re.value=b;showTrim();
+}
+rs.oninput=function(){prevOn=false;clampTrim('s');v.currentTime=+rs.value};
+re.oninput=function(){prevOn=false;clampTrim('e');v.currentTime=Math.max(0,+re.value-0.05)};
+$('setS').onclick=function(){rs.value=Math.min(v.currentTime,dur0);clampTrim('s')};
+$('setE').onclick=function(){re.value=Math.min(v.currentTime,dur0);clampTrim('e')};
+$('prev').onclick=function(){v.currentTime=+rs.value;prevOn=true;v.controls=true;v.play()};
+v.ontimeupdate=function(){if(prevOn&&v.currentTime>=+re.value){v.pause();prevOn=false}};
+$('seg').onchange=function(){var p=this.value.split(',');if(p.length<2)return;rs.value=+p[0];re.value=+p[0]+ +p[1];clampTrim('s');v.currentTime=+rs.value};
+
+v.onloadedmetadata=function(){
+  var d=v.duration||0;dur0=d;
+  rs.max=d;re.max=d;rs.value=0;re.value=Math.min(d,30);showTrim();
+  var n=Math.max(1,Math.ceil(d/30)),s=$('seg');
+  s.innerHTML='<option value="">Bahagian pantas</option>';
+  for(var i=0;i<n;i++){
+    var a=i*30,b=Math.min(d,a+30),o=document.createElement('option');
+    o.value=a+','+(b-a);o.textContent='Bahagian '+(i+1)+' ('+fmtS(a)+'–'+fmtS(b)+')';s.appendChild(o);
+  }
+  $('info').textContent=v.videoWidth+'×'+v.videoHeight+' · '+fmtS(d)+' · '+(file.size/1048576).toFixed(1)+' MB';
+  analyse(d);$('opt').classList.remove('hide');
+};
+
+function analyse(d){
+  var w=v.videoWidth,h=v.videoHeight,score=100,tips=[];
+  if(w/h>0.7){score-=25;tips.push('Video bukan portrait. WhatsApp akan skala atau potong. ClearVd betulkan ke 9:16.')}
+  if(Math.min(w,h)<720){score-=15;tips.push('Resolusi rendah ('+w+'×'+h+'). Hasil tak boleh lebih tajam daripada sumber.')}
+  if(d>30){score-=15;tips.push('Lebih 30 saat. WhatsApp akan potong dan mampat. Gunakan alat potong di bawah.')}
+  var br=file.size*8/Math.max(1,d);
+  if(br<1500000){score-=15;tips.push('Bitrate sumber rendah (~'+(br/1e6).toFixed(1)+' Mbps), mungkin sudah dimampat berkali-kali.')}
+  if(file.size>16*1048576){score-=10;tips.push('Fail besar. WhatsApp mampat lebih kuat kalau fail terlalu besar.')}
+  if(!tips.length)tips.push('Video anda dalam keadaan baik. ClearVd tetap menyediakan versi yang kemas.');
+  score=Math.max(10,score);
+  var risk=score>=80?['Rendah','var(--ac)']:score>=55?['Sederhana','var(--mid)']:['Tinggi','var(--bad)'];
+  $('mt').style.width=score+'%';$('mt').style.background=risk[1];
+  $('lvl').textContent='Risiko kabur: '+risk[0]+' ('+score+'/100)';
+  var ul=$('tips');ul.innerHTML='';
+  tips.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});
+  $('chk').classList.remove('hide');
+}
+
+function wrap(ctx,text,maxW){
+  var words=text.split(' '),lines=[],cur='';
+  words.forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t});
+  if(cur)lines.push(cur);return lines;
+}
+function confetti(){
+  var cols=['#12a150','#f0a020','#e5484d','#3b82f6','#a855f7'];
+  for(var i=0;i<60;i++){
+    var s=document.createElement('span');s.className='cf';
+    s.style.left=Math.random()*100+'vw';s.style.background=cols[i%5];
+    s.style.animationDelay=(Math.random()*.7)+'s';s.style.animationDuration=(1.6+Math.random()*1.6)+'s';
+    document.body.appendChild(s);setTimeout(function(el){return function(){el.remove()}}(s),4000);
+  }
+}
+function stage(n,p){
+  for(var i=1;i<=4;i++)$('c'+i).className=i<=n?'on':'';
+  if(p!=null){$('pct').textContent=Math.round(p)+'%';$('pb').style.width=p+'%'}
+}
+function reset(msg){
+  busy=false;$('go').disabled=false;$('liveCard').classList.add('hide');
+  v.pause();v.muted=false;v.playbackRate=1;v.controls=true;$('msg').textContent=msg;
+}
+
+async function pickAvc(W,H,br){
+  if(!window.VideoEncoder||!window.Mp4Muxer||!window.VideoFrame||!window.AudioEncoder)return null;
+  var list=['avc1.64002a','avc1.640033','avc1.4d002a','avc1.42002a'];
+  for(var i=0;i<list.length;i++){
+    for(var j=0;j<2;j++){
+      var c={codec:list[i],width:W,height:H,bitrate:br,framerate:30,avc:{format:'avc'}};
+      if(j===0)c.latencyMode='quality';
+      try{var r=await VideoEncoder.isConfigSupported(c);if(r&&r.supported)return c}catch(e){}
+    }
+  }
+  return null;
+}
+
+$('go').onclick=async function(){
+  if(busy||!file)return;
+  busy=true;prevOn=false;$('go').disabled=true;
+  try{$('pv').scrollIntoView({block:'start'})}catch(e){}
+  var start=+rs.value,dur=+re.value-+rs.value;
+  var bitrate=+$('q').value,mode=$('mode').value,flt=$('flt').value,spd=+$('spd').value,sharp=+$('sh').value,hdrL=+$('hdr').value;
+  var cap=$('cap').value.trim(),cpos=$('cpos').value,wm=$('wm').checked;
+  var W=bitrate<4000000?720:1080,H=W===720?1280:1920;
+  var cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.className='live';
+  $('live').innerHTML='';$('live').appendChild(cv);$('liveCard').classList.remove('hide');stage(1,0);
+  var ctx=cv.getContext('2d',{willReadFrequently:true}),vw=v.videoWidth,vh=v.videoHeight;
+  try{ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'}catch(e){}
+  var sc=document.createElement('canvas'),sw=64,sh=Math.round(64*H/W);sc.width=sw;sc.height=sh;var sm=sc.getContext('2d');
+  var amt=sharp===2?0.7:sharp===1?0.35:0,srcBuf=null;
+  var LUT=new Uint8ClampedArray(256),sat=hdrL===2?1.3:1.18;
+  if(hdrL){
+    var mx=hdrL===2?0.8:0.5;
+    for(var x=0;x<256;x++){
+      var n=x/255,l=Math.pow(n,hdrL===2?0.82:0.9),sm2=l*l*(3-2*l),o=l*(1-mx)+sm2*mx;
+      if(o>0.82)o=0.82+(o-0.82)*0.65;
+      LUT[x]=Math.round(Math.min(1,o*1.06)*255);
+    }
+  }
+
+  function draw(){
+    ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+    if(mode==='blur'){
+      var s=Math.max(W/vw,H/vh),dw=vw*s,dh=vh*s;
+      sm.drawImage(v,(W-dw)/2*sw/W,(H-dh)/2*sh/H,dw*sw/W,dh*sh/H);
+      ctx.drawImage(sc,0,0,W,H);
+      ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,H);
+    }
+    var k=mode==='fill'?Math.max(W/vw,H/vh):Math.min(W/vw,H/vh),fw=vw*k,fh=vh*k;
+    try{ctx.filter=flt}catch(e){}
+    ctx.drawImage(v,(W-fw)/2,(H-fh)/2,fw,fh);
+    try{ctx.filter='none'}catch(e){}
+    if(cap){
+      var fs=Math.round(W/16);ctx.font='700 '+fs+'px system-ui,sans-serif';ctx.textAlign='center';
+      var lines=wrap(ctx,cap,W*0.86),lh=fs*1.25,total=lines.length*lh;
+      var y0=cpos==='t'?H*0.12:cpos==='m'?(H-total)/2:H*0.82-total;
+      ctx.lineWidth=fs/6;ctx.strokeStyle='rgba(0,0,0,.75)';ctx.fillStyle='#fff';
+      lines.forEach(function(l,i){var y=y0+(i+1)*lh;ctx.strokeText(l,W/2,y);ctx.fillText(l,W/2,y)});
+    }
+    if(wm){
+      var f2=Math.round(W/28);ctx.font='700 '+f2+'px system-ui,sans-serif';ctx.textAlign='right';
+      ctx.fillStyle='rgba(255,255,255,.7)';ctx.strokeStyle='rgba(0,0,0,.4)';ctx.lineWidth=f2/8;
+      ctx.strokeText('ClearVd',W*0.96,H*0.97);ctx.fillText('ClearVd',W*0.96,H*0.97);
+    }
+  }
+  function post(toCanvas){
+    if(!amt&&!hdrL)return toCanvas?null:ctx.getImageData(0,0,W,H);
+    var id=ctx.getImageData(0,0,W,H),o=id.data,w4=W*4,c=1+4*amt,a=amt;
+    if(amt){
+      if(!srcBuf)srcBuf=new Uint8ClampedArray(o.length);
+      srcBuf.set(o);var s=srcBuf;
+      for(var y=1;y<H-1;y++){
+        var r=y*w4;
+        for(var x=4;x<w4-4;x+=4){
+          var i=r+x;
+          o[i]=s[i]*c-a*(s[i-4]+s[i+4]+s[i-w4]+s[i+w4]);
+          o[i+1]=s[i+1]*c-a*(s[i-3]+s[i+5]+s[i+1-w4]+s[i+1+w4]);
+          o[i+2]=s[i+2]*c-a*(s[i-2]+s[i+6]+s[i+2-w4]+s[i+2+w4]);
+        }
+      }
+    }
+    if(hdrL){
+      for(var j=0;j<o.length;j+=4){
+        var R=LUT[o[j]],G=LUT[o[j+1]],B=LUT[o[j+2]],L=0.299*R+0.587*G+0.114*B;
+        o[j]=L+(R-L)*sat;o[j+1]=L+(G-L)*sat;o[j+2]=L+(B-L)*sat;
+      }
+    }
+    if(toCanvas)ctx.putImageData(id,0,0);
+    return id;
+  }
+  function seekTo(t){return new Promise(function(res){v.onseeked=function(){v.onseeked=null;res()};v.currentTime=t})}
+
+  var cfg=await pickAvc(W,H,bitrate);
+  v.pause();
+  if(cfg){
+    var hasA=false,ab=null,sr=48000;
+    $('msg').textContent='Menyediakan audio…';
+    try{
+      var ac=new (window.AudioContext||window.webkitAudioContext)();
+      ab=await ac.decodeAudioData(await file.arrayBuffer());sr=ab.sampleRate;
+      var sup=await AudioEncoder.isConfigSupported({codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:2,bitrate:128000});
+      hasA=!!sup.supported;try{ac.close()}catch(e){}
+    }catch(e){hasA=false;ab=null}
+    var target=new Mp4Muxer.ArrayBufferTarget();
+    var mux=new Mp4Muxer.Muxer({target:target,video:{codec:'avc',width:W,height:H},audio:hasA?{codec:'aac',sampleRate:sr,numberOfChannels:2}:undefined,fastStart:'in-memory',firstTimestampBehavior:'offset'});
+    var failed=null,done=false,last=-1,n=0;
+    var ve=new VideoEncoder({output:function(c,m){mux.addVideoChunk(c,m)},error:function(e){failed=e}});
+    ve.configure(cfg);
+    v.muted=true;v.controls=false;
+    await seekTo(start);
+    v.playbackRate=spd;stage(2,0);
+    $('msg').textContent='Sedang memproses. Jangan tutup skrin atau scroll.';
+    async function finish(){
+      if(done)return;done=true;v.pause();stage(3,100);
+      try{
+        $('msg').textContent='Menyiapkan fail…';
+        await ve.flush();
+        if(hasA&&ab){
+          var ae=new AudioEncoder({output:function(c,m){mux.addAudioChunk(c,m)},error:function(e){failed=e}});
+          ae.configure({codec:'mp4a.40.2',sampleRate:sr,numberOfChannels:2,bitrate:128000});
+          var s0=Math.floor(start*sr),s1=Math.min(ab.length,Math.floor((start+dur)*sr));
+          var c0=ab.getChannelData(0),c1=ab.numberOfChannels>1?ab.getChannelData(1):c0;
+          for(var q=s0;q<s1;q+=sr){
+            var len=Math.min(sr,s1-q),d=new Float32Array(len*2);
+            d.set(c0.subarray(q,q+len),0);d.set(c1.subarray(q,q+len),len);
+            var ad=new AudioData({format:'f32-planar',sampleRate:sr,numberOfFrames:len,numberOfChannels:2,timestamp:Math.round((q-s0)/sr*1e6),data:d});
+            ae.encode(ad);ad.close();
+          }
+          await ae.flush();
+        }
+        if(failed)throw failed;
+        mux.finalize();stage(4,100);
+        complete(new Blob([target.buffer],{type:'video/mp4'}),'mp4',{dur:dur,w:W,h:H,aac:hasA});
+      }catch(e){reset('Gagal menyiapkan fail ('+(e&&e.message||'ralat')+'). Cuba kualiti Ringan.')}
+    }
+    function onFrame(now,meta){
+      if(!busy||done)return;
+      var t=meta.mediaTime-start;
+      if(t>=dur-0.02||v.ended){finish();return}
+      if(t>=0&&ve.encodeQueueSize<14){
+        draw();
+        var id=post(false);
+        var ts=Math.round(t*1e6);if(ts<=last)ts=last+1000;last=ts;
+        var fr=new VideoFrame(id.data.buffer,{format:'RGBA',codedWidth:W,codedHeight:H,timestamp:ts});
+        ve.encode(fr,{keyFrame:n%60===0});fr.close();n++;
+        if(amt||hdrL)ctx.putImageData(id,0,0);
+        stage(2,Math.min(99,t/dur*100));
+      }
+      sched();
+    }
+    function sched(){
+      if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(onFrame);
+      else requestAnimationFrame(function(){onFrame(0,{mediaTime:v.currentTime})});
+    }
+    v.onended=finish;
+    try{await v.play();sched()}catch(e){reset('Gagal memainkan video. Tekan butang sekali lagi.')}
+    return;
+  }
+
+  var mimes=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'],mime='';
+  if(window.MediaRecorder){for(var i=0;i<mimes.length;i++){if(MediaRecorder.isTypeSupported(mimes[i])){mime=mimes[i];break}}}
+  if(!mime){reset('Pelayar ini tidak menyokong pemprosesan video. Cuba Chrome atau Safari terkini.');return}
+  var stream=cv.captureStream(30),ac2=null;
+  try{
+    ac2=new (window.AudioContext||window.webkitAudioContext)();
+    var src=ac2.createMediaElementSource(v),dst=ac2.createMediaStreamDestination();
+    src.connect(dst);dst.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
+  }catch(e){}
+  var rec,chunks=[];
+  try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bitrate})}catch(e){rec=new MediaRecorder(stream)}
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=function(){
+    stage(3,100);var type=(rec.mimeType||mime).split(';')[0];stage(4,100);
+    complete(new Blob(chunks,{type:type}),type.indexOf('mp4')>-1?'mp4':'webm',{dur:dur,w:W,h:H,aac:false,fallback:true});
+    if(ac2){try{ac2.close()}catch(e){}}
+  };
+  await seekTo(start);
+  v.controls=false;rec.start();stage(2,0);
+  try{await v.play()}catch(e){reset('Gagal memainkan video.');return}
+  $('msg').textContent='Sedang memproses (mod simpanan)…';
+  (function tick(){
+    if(!busy)return;
+    var t=v.currentTime-start;stage(2,Math.min(99,t/dur*100));
+    if(t>=dur-0.05||v.ended){if(rec.state!=='inactive')rec.stop();return}
+    draw();post(true);requestAnimationFrame(tick);
+  })();
+};
+
+function complete(blob,ext,info){
+  count++;var r=addResult(blob,ext,count,info);
+  reset('Siap! Anda boleh potong bahagian lain.');
+  showDone(r);
+}
+
+function showDone(r){
+  $('dMsg').textContent='';$('done').classList.remove('hide');confetti();
+  var rf=$('rf');rf.style.strokeDashoffset=327;
+  setTimeout(function(){rf.style.strokeDashoffset=327*(1-r.score/100)},60);
+  var t0=performance.now(),el=$('rn');
+  (function up(now){var p=Math.min(1,(now-t0)/1300);el.textContent=Math.round(r.score*p);if(p<1)requestAnimationFrame(up)})(t0);
+  $('rsub').textContent='Skor kesediaan status · '+(r.ext==='mp4'?'MP4':'WEBM')+' · '+r.mb+' MB';
+  $('dDl').onclick=function(){r.download(function(t){$('dMsg').textContent=t})};
+  var sb=$('dSh');
+  if(r.share){sb.classList.remove('hide');sb.onclick=r.share}else sb.classList.add('hide');
+  $('dX').onclick=function(){$('done').classList.add('hide');try{$('outs').scrollIntoView({block:'start'})}catch(e){}};
+}
+
+function addResult(blob,ext,n,info){
+  var u=URL.createObjectURL(blob),name='ClearVd-'+n+'.'+ext,mb=(blob.size/1048576).toFixed(1);
+  var c=document.createElement('div');c.className='card';
+  var h=document.createElement('h3');h.textContent='Hasil '+n+' · '+ext.toUpperCase()+' · '+mb+' MB';
+  var ov=document.createElement('video');ov.src=u;ov.controls=true;ov.playsInline=true;
+  var checks=[],pen=0;
+  checks.push(['Nisbah 9:16 ('+info.w+'×'+info.h+')',true]);
+  checks.push(['Tempoh '+Math.round(info.dur)+' saat (maks 30)',info.dur<=30.5]);
+  var codecOk=ext==='mp4'&&info.aac&&!info.fallback;
+  checks.push([codecOk?'H.264 + AAC (serasi WhatsApp)':(info.fallback?'Mod simpanan: format kurang tepat':'H.264 tanpa bunyi (audio tidak dapat diproses)'),codecOk]);
+  checks.push(['Saiz '+mb+' MB (elok bawah 16 MB)',blob.size<=16*1048576]);
+  checks.forEach(function(x){if(!x[1])pen+=20});
+  var score=Math.max(20,100-pen);
+  var sc=document.createElement('div');sc.className='s';sc.textContent='Skor sedia status: '+score+'/100';
+  var ul=document.createElement('ul');
+  checks.forEach(function(x){var li=document.createElement('li');li.textContent=(x[1]?'✓ ':'⚠ ')+x[0];ul.appendChild(li)});
+  var b=document.createElement('button');b.textContent='Muat turun';
+  var m=document.createElement('div');m.className='s';
+  ov.onloadedmetadata=function(){
+    if(isFinite(ov.duration)&&ov.duration<info.dur-3)m.textContent='Amaran: hasil cuma '+ov.duration.toFixed(1)+' saat walaupun sepatutnya '+Math.round(info.dur)+' saat.';
+  };
+  function download(say){
+    if(dl){
+      dl.save({filename:name,data:blob}).then(function(){say('Disimpan. Post dari galeri supaya WhatsApp tidak memampat dua kali.')})
+      .catch(function(e){say((e&&e.code==='declined')?'Muat turun dibatalkan.':'Gagal menyimpan ('+(e&&e.code||'ralat')+').')});
+    }else{
+      var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      say('Muat turun dimulakan. Jika tiada apa berlaku, buka halaman dalam Chrome atau Safari.');
+    }
+  }
+  b.onclick=function(){download(function(t){m.textContent=t})};
+  c.appendChild(h);c.appendChild(ov);c.appendChild(sc);c.appendChild(ul);c.appendChild(b);
+  var share=null;
+  try{
+    var f=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      share=function(){navigator.share({files:[f]}).catch(function(){})};
+      var sb=document.createElement('button');sb.className='alt';sb.style.marginTop='8px';sb.textContent='Kongsi terus (WhatsApp)';
+      sb.onclick=share;c.appendChild(sb);
+    }
+  }catch(e){}
+  c.appendChild(m);
+  $('outs').insertBefore(c,$('outs').firstChild);
+  return {score:score,ext:ext,mb:mb,download:download,share:share};
+}
+})();
+</script>
+</body>
+</html>
